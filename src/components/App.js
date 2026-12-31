@@ -6,14 +6,14 @@ import Card from './Card'
 const App = () => {
     const [category, Setcategory] = useState("")
         return (
-            <div>
+            <div id="main">
                 <Header Setcategory={Setcategory} />
                 {
                     data.
-                        filter(ele=>ele.category===category).
-                        map((ele)=>{
+                        filter(ele=>category==="" || ele.category===category).
+                        map((ele)=>(
                             <Card key={ele.id} info={ele}/>
-                        })
+                        ))
                 }
             </div>
         )
